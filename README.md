@@ -10,6 +10,27 @@
 
 No accounts, no cloud lock-in, no login wall — clone, install, and run locally on **Windows, macOS, Linux, or Docker**.
 
+![MolScreen Mode Selector and Local MCP Endpoint](docs/screenshots/modes.png)
+
+---
+
+## Interface Showcase
+
+### Multi-Stage Forward Screening Funnel
+Stream across online or local libraries (e.g., 50,000 QM9 molecules across precomputed DFT and RDKit criteria) with live stage pass/reject counts and instant threshold tuning.
+
+![Multi-Stage Forward Screening Funnel](docs/screenshots/forward-screening.png)
+
+### Interactive Inverse Design & Evolution Tree
+Import a parent molecule, pick editable atomic sites, apply programmable A–F modifications, and track scored derivatives and branch decks across generations.
+
+![Interactive Inverse Design Evolution Tree](docs/screenshots/inverse-design.png)
+
+### Publication Figure Studio (Nature Style)
+Generate publication-ready 2D Pareto scatter plots, funnel summaries, and KDE distributions with draggable RDKit 2D vector structure callouts — exportable as vector SVG, 600 DPI PNG, raw CSV, and reproducible Python scripts.
+
+![Publication Figure Studio](docs/screenshots/figure-studio.png)
+
 ---
 
 ## Key Capabilities

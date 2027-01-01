@@ -10,6 +10,27 @@
 
 无需注册登录、无需部署云端鉴权或反向代理——下载代码后一条命令即可在 **Windows / macOS / Linux / Docker** 本机直接运行。
 
+![MolScreen 模式选择与本地 MCP 接口](docs/screenshots/modes.png)
+
+---
+
+## 界面预览
+
+### 多级光学漏斗正向筛选
+支持对在线或本地分子库（例如 QM9 50,000 分子结合预计算 DFT 与 RDKit 指标）进行多级流式筛选，实时呈现各层通过/淘汰数、分布直方图并支持一键调阈值重筛。
+
+![多级光学漏斗正向筛选](docs/screenshots/forward-screening.png)
+
+### 进化树逆向分子设计
+导入母体并点选可改造原子位点，通过 A–F 编程操作批量生成衍生分子，在交互式进化树与下方分子面板中实时追踪评分、达标状态与各分支演化。
+
+![进化树逆向分子设计](docs/screenshots/inverse-design.png)
+
+### 科研出图工作台（Nature 风格）
+一键生成 Nature 规范的 2D 散点 / Pareto 前沿、漏斗与核密度分布图，支持点击散点直接固定可拖拽的 RDKit 2D 矢量分子结构标注卡片，并导出矢量 SVG、600 DPI PNG、原始 CSV 与可复现 Python 脚本。
+
+![科研出图工作台](docs/screenshots/figure-studio.png)
+
 ---
 
 ## 核心功能
