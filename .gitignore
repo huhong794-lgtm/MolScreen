@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Local runtime data, projects, caches & secrets
+data/
+releases/
+themol-cache/
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.dispatch.json
+*.handoff
+local.key
+secret.key
+worker-node-config.json
+hpc_ed25519*
+hpc_known_hosts
+.compute.json
+.env
+.env.*
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

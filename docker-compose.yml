@@ -1,0 +1,18 @@
+services:
+  molscreen:
+    build: .
+    container_name: molscreen
+    ports:
+      - "127.0.0.1:8768:8768"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - MOLSCREEN_PUBLIC_URL=${MOLSCREEN_PUBLIC_URL:-http://127.0.0.1:8768}
+      # Optional: configure your preferred LLM provider for the built-in AI assistant
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - KIMI_API_KEY=${KIMI_API_KEY:-}
+      - MOLSCREEN_AI_API_KEY=${MOLSCREEN_AI_API_KEY:-}
+      - MOLSCREEN_AI_BASE_URL=${MOLSCREEN_AI_BASE_URL:-}
+      - MOLSCREEN_AI_MODEL=${MOLSCREEN_AI_MODEL:-}
+    restart: unless-stopped

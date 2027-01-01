@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MolScreen · 分子筛选工作台</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" as="fetch" href="/api/config" crossorigin="anonymous" fetchpriority="high">
+  <link rel="preload" as="style" href="/style.css?v=refactor-3">
+  <link id="workspaceStyle" rel="stylesheet" media="print" href="/style.css?v=refactor-3">
+  <style>
+    body.starting{margin:0;background:#f4f8fa}
+    body.starting>:not(#workspaceBoot),#workspaceBoot[hidden],#workspaceBoot [hidden]{display:none!important}
+    #workspaceBoot{position:fixed;inset:0;display:grid;place-items:center;overflow:auto;padding:18px;box-sizing:border-box;background:radial-gradient(ellipse at top,#dbf4f1,transparent 66%),#f4f8fa;font:14px/1.6 system-ui,sans-serif;color:#173848;z-index:500}
+    .bootCard{box-sizing:border-box;border-radius:20px;background:white;padding:clamp(20px,4vw,34px);width:min(440px,100%);border:1px solid #cfe1e4;box-shadow:0 14px 44px #1843560c}
+    .bootBrand{display:flex;gap:7px;align-items:center;font-size:22px;letter-spacing:-.04em;font-weight:700}
+    #bootLabel{font-size:17px;font-weight:650;line-height:1.4;margin:0}
+    #bootDetail{font-size:14px;color:#506876;min-height:2.9em;margin:8px 0 18px;overflow-wrap:anywhere}
+    .bootTrack{height:4px;border-radius:3px;overflow:hidden;background:#e2f3ef;margin:21px 0 20px}
+    .bootTrack:before{display:block;content:"";width:44%;height:100%;background:#0b9683;border-radius:inherit;animation:bootSlide 1.35s ease-in-out infinite alternate}
+    @keyframes bootSlide{to{transform:translateX(128%)}}
+    .bootFailure .bootTrack:before{animation:none;background:#c98125;width:100%}
+    @media(prefers-reduced-motion:reduce){.bootTrack:before{animation:none}}
+    .bootActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .bootActions a{font:inherit;color:#087368;text-decoration:underline;text-underline-offset:3px}
+    .bootActions button{font:inherit;font-weight:600;cursor:pointer;padding:8px 12px;border-radius:9px;background:#e6f4f1;color:#086b60;border:0}
+    .bootActions #bootRetry{background:#087368;color:white}
+    #languageSwitch{order:0;cursor:pointer;min-width:54px;white-space:nowrap;flex:none;font:600 12px/1.4 system-ui;border-radius:18px;padding:6px 10px;border:1px solid #158e8855;color:inherit;background:#149c9014}
+    #languageSwitch[hidden]{display:none}#languageSwitch:hover{background:#149c9026}
+    .signin header:after{order:-1}.signin header .brand{order:-2}
+    html:lang(en) .signin header:after{content:"Molecular and materials screening";letter-spacing:.02em}
+    html:lang(en) .hero8 h1{font-size:clamp(22px,2.4vw,34px);max-width:14em}
+    html:lang(en) .domains8 article{height:auto;min-width:0}
+    html:lang(en) .glass-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+    html:lang(en) .tab-item{padding-inline:10px}html:lang(en) button{overflow-wrap:anywhere}
+    @media(max-width:1120px){html:lang(en) .glass-nav,.glass-nav{grid-template-columns:minmax(0,1fr) auto;border-radius:24px;gap:6px}.glass-nav .capsule-tabs{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%}}
+    @media(max-width:680px){.signin header:after,.glass-nav #openPairBtn,.glass-nav .cur-project-label,.glass-nav .nav-divider{display:none}.glass-nav .nav-right{gap:3px}html:lang(en) .tab-item{font-size:12px;padding-inline:6px}.glass-nav .brand-name{font-size:14px}.glass-nav .project-pill{padding:3px}.glass-nav .nav-status-btn{padding-inline:6px}.glass-nav{padding-inline:6px}}
+    #lab .aiIssues{margin:10px 0;padding:12px 14px;border:1px solid #d18b3866;border-left:3px solid #ca812a;border-radius:10px;background:#d9902812;line-height:1.55;overflow-wrap:anywhere;font-size:13px}
+    #lab .aiIssues ul{padding-inline-start:20px;margin:6px 0}#lab .aiIssues li+li{margin-top:4px}
+    #lab .aiIssues label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin:9px 0 0;color:inherit}
+    #lab .aiIssues input[type=checkbox]{width:16px;height:16px;flex:none;margin:2px 0 0;accent-color:var(--accent-beam)}
+  </style>
+<script defer fetchpriority="high" src="/main.js?v=refactor-11"></script>
+<link rel="stylesheet" href="/mol_editor.css?v=oss-1">
+<script defer src="/mol_editor.js?v=oss-1"></script>
+<link rel="stylesheet" href="/figure_studio.css?v=refactor-2">
+<script defer src="/figure_studio.js?v=refactor-2"></script>
+</head>
+<body class="starting">
+<section id="workspaceBoot" aria-labelledby="bootLabel" translate="no">
+  <div class="bootCard">
+    <div class="bootBrand"><svg viewBox="0 0 30 28" width="29" height="27" aria-hidden="true"><path d="M3 4h8l5 14h-5Z" fill="#14b8a6"/><path d="M27 4h-8l-5 14h5Z" fill="#0284c7"/><path d="M3 4v16M27 4v16" stroke="#0d9488" stroke-width="2.5"/><circle cx="15" cy="23" r="3" fill="#10b981"/></svg>MolScreen</div>
+    <div class="bootTrack" aria-hidden="true"></div>
+    <h1 id="bootLabel" role="status">正在打开工作台 · Loading workspace</h1>
+    <p id="bootDetail">若等待时间过长，可重新加载。<br>Taking too long? Reload this page.</p>
+    <div class="bootActions">
+      <button id="bootRetry" type="button" hidden></button><button id="bootDraft" type="button" hidden></button>
+      <a id="bootReload" href="/">重新加载 · Reload</a>
+    </div>
+  </div>
+</section>
+
+<!-- Liquid Glass Navigation Bar -->
+<header class="glass-nav" role="banner">
+  <div class="nav-left">
+    <div class="project-picker-wrap">
+      <button type="button" class="project-pill" id="projectTrigger" aria-expanded="false">
+        <span class="brand-glyph" aria-hidden="true"><svg viewBox="2.5 4.5 23 21.8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 6.5L11.5 6.5L15.5 18.5L11.2 18.5L4.5 6.5Z" fill="#14B8A6" fill-opacity="0.92"/><path d="M23.5 6.5L16.5 6.5L12.5 18.5L16.8 18.5L23.5 6.5Z" fill="#0284C7" fill-opacity="0.82"/><path d="M4.5 6.5V19.5M23.5 6.5V19.5" stroke="#0D9488" stroke-width="2.25" stroke-linecap="round"/><circle cx="14" cy="23.2" r="2.65" fill="#10B981"/></svg></span>
+        <span class="brand-name">MolScreen</span><span class="nav-divider"></span><span class="cur-project-label" id="navProjectName">新建筛选</span><span class="caret">▾</span>
+      </button>
+      <div class="glass-popover project-popover" id="projectPopover" hidden>
+        <div class="pop-actions"><button type="button" class="pop-primary-btn" id="newDraftBtn">＋ 新建分子筛选</button><button type="button" class="pop-ghost-btn" id="runDemoBtn">▶ 示例体验</button></div>
+        <input type="search" id="projectSearch" placeholder="搜索已保存项目…" aria-label="搜索已保存项目">
+        <div class="pop-list" id="projects"></div>
+        <div class="pop-foot" id="projectDirFoot"></div>
+      </div>
+    </div>
+    <a href="/modes/" class="nav-status-btn" style="flex:none;text-decoration:none" title="切换研究模式" aria-label="切换研究模式">⇄ 模式</a>
+  </div>
+  <nav class="capsule-tabs" id="mainTabs" role="tablist" aria-label="工作台视图"><button type="button" class="tab-item active" role="tab" aria-selected="true" data-tab="funnel">漏斗</button><button type="button" class="tab-item" role="tab" aria-selected="false" data-tab="molecules">分子</button><button type="button" class="tab-item" role="tab" aria-selected="false" data-tab="compute">算力</button><button type="button" class="tab-item" role="tab" aria-selected="false" data-tab="figure">绘图</button></nav>
+  <div class="nav-right"><button type="button" id="languageSwitch" class="nav-status-btn" hidden>English</button><button type="button" class="nav-status-btn" id="openPairBtn" title="查看本机计算或接入自有超算"><span class="status-dot" id="navNodeDot"></span><span id="navNodeLabel">本机计算</span></button><button type="button" class="icon-btn" id="themeToggle" title="切换浅色 / 深色外观" aria-label="切换浅色或深色外观"><span id="themeIcon">☾</span></button></div>
+</header>
+
+<div id="notice" class="toast-bar" role="status" aria-live="polite"></div>
+
+<main class="canvas-shell">
+  <!-- TAB 1: 漏斗 -->
+  <section class="tab-panel" id="panel-funnel">
+    <div class="stage-topbar">
+      <div class="stage-identity">
+        <div id="liveTitleWrap">
+          <h1 id="stageTitle">高通量分子光学漏斗</h1>
+          <p id="cancelTaskStatus" role="status" hidden></p>
+          <p id="stageSubtitle">点选上方面板中的分子库源头，设定多级滤网条件，动态收敛目标分子。</p>
+        </div>
+        <div id="draftNameWrap" class="draft-title-bar" hidden>
+          <label class="sr-only" for="draftProjectName">新项目名称</label>
+          <input id="draftProjectName" class="draft-name-input" maxlength="80" placeholder="输入筛选项目名称…">
+          <span class="draft-tag">草稿配置态 · 直接点击下方胶囊与滤网修改</span>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <button type="button" class="quiet-btn atlasAccent" id="browseMetrics">指标库</button><button type="button" class="quiet-btn atlasAccent" id="pickOpen" hidden>多目标与多样性</button>
+        <button type="button" class="quiet-btn" id="copyRulesBtn" hidden>⧉ 复制历史指标</button><button type="button" class="quiet-btn" id="rawRulesBtn" hidden>{ } JSON 规则</button>
+        <button type="button" class="quiet-btn" id="cancelDraftBtn" hidden>返回当前项目</button><button type="button" class="quiet-btn danger-text" style="color:var(--sig-drop)" id="cancelTaskBtn" hidden>取消任务</button>
+        <button type="button" class="quiet-btn atlasAccent" id="tuneRescreenBtn" hidden>✎ 调阈值重筛</button>
+        <button type="button" class="quiet-btn" id="stageExportCsvBtn" hidden>导出结果 (.csv)</button><button type="button" class="quiet-btn" id="stageDftFilesBtn" hidden>DFT 文件 (.zip)</button>
+        <button type="button" class="quiet-btn" id="switchToDraftBtn">＋ 新建筛选</button>
+      </div>
+    </div>
+
+    <div class="source-libraries-deck" aria-label="候选分子库源头">
+      <div class="source-pills" id="libraryPills"></div>
+      <div class="multi-library-tools" id="multiLibraryTools">
+        <button type="button" class="quiet-btn" id="multiLibraryToggle" aria-pressed="false">⇧ 多库合并</button>
+        <button type="button" class="quiet-btn" id="recommendedLibrariesBtn" hidden>恢复默认推荐</button>
+        <span class="multi-library-hint" id="multiLibraryHint" hidden>默认推荐 <b>SolQuest EGP + QM9 + tmQM</b>：兼顾溶剂化能、小分子 DFT 与 Zn 配合物。重复结构按 RDKit 规范化 SMILES 去重并保留先选库；不同电荷、同位素和立体化学不合并。仅部分库拥有的指标，其他库会记为缺失，建议先用 RDKit 结构指标筛选。广谱可采购结构可改选 PubChem + ZINC-20。</span>
+      </div>
+      <div class="row-limit-bar" id="rowLimitBar" hidden>
+        <span class="limit-label">筛选规模</span>
+        <div class="segmented-bar compact" id="rowLimitPills" role="group" aria-label="筛选规模上限"><button type="button" class="seg-item active" data-limit="50000">5 万条</button><button type="button" class="seg-item" data-limit="500000">50 万条</button><button type="button" class="seg-item" data-limit="2000000">200 万条</button><button type="button" class="seg-item" data-limit="0">全库</button></div>
+        <span class="cache-hint" id="pubchemCacheHint"></span>
+      </div>
+      <div class="csv-upload-inline" id="csvUploadInline" hidden><label class="upload-chip"><span id="csvFileName">选择本机 CSV 分子表 (含 id, smiles)…</span><input id="draftCsvFile" type="file" accept=".csv"></label></div>
+    </div>
+
+    <details id="extraData" class="atlasExtra" hidden>
+      <summary>补充物性、安全与采购数据 · 可选</summary>
+      <p>按 smiles 匹配，适用于全库和自有 CSV。每种结构一行，补充表非空值优先。请统一工况和单位，选定供应商、报价及日期。</p>
+      <a href="/api/catalog?template=1">下载标准列模板</a><input type="file" accept=".csv" id="supplementFile"><button type="button" class="quiet-btn" id="clearSupplement">清除</button>
+      <p>temperature_c 为温度，pressure_kpa 为压力，source_note 记录来源。ghs_codes 用空格分隔 H 代码，明确无分类填 NONE，未知留空。CMR、现货等用 1 / 0。缺失不代表安全。价格按元/g，日期填 quote_date，链接须为 HTTPS。</p>
+    </details>
+
+    <div class="mouth-stream-bar" id="coverage" hidden>
+      <div class="mouth-stream-info"><span class="stream-dot" id="scanDot"></span><span id="progressText">流式入库准备中</span><span class="stream-rate" id="scanRateText"></span></div>
+      <div class="mouth-track"><div class="mouth-fill" id="scanBarFill"></div></div>
+      <div class="mouth-btns"><button type="button" class="mini-btn" id="pauseScan">暂停</button><button type="button" class="mini-btn" id="resumeScan">继续</button><button type="button" class="mini-btn" id="refreshCounts">刷新</button></div>
+    </div>
+
+    <div id="rescreenCompareBar" class="rescreen-compare-bar" hidden></div>
+
+    <div class="optical-stage" id="opticalStage">
+      <canvas id="funnelCanvas" aria-hidden="true"></canvas>
+      <div class="funnel-mouth-label" id="funnelMouthLabel">候选源流</div>
+      <div class="funnel-gates" id="funnelGates" role="list" aria-label="多级筛选滤网"></div>
+      <div class="add-gate-row" id="addGateRow" hidden><button type="button" class="add-gate-btn" id="addGateBtn">＋ 添加一层筛选滤网</button></div>
+      <div class="funnel-spout-hub">
+        <div class="spout-counter" id="spoutCounter"><small id="spoutLabel">终筛产出</small><strong id="spoutValue">—</strong></div>
+        <div class="spout-cta-group"><button type="button" class="accent-btn large" id="launchDraftBtn" hidden>开始筛选</button><button type="button" class="quiet-btn" id="funnelExportBtn" hidden>导出 CSV</button></div>
+      </div>
+
+      <div class="glass-popover gate-editor" id="gateEditor" hidden>
+        <div class="gate-editor-head">
+          <strong id="gateEditorTitle">第 1 层滤网</strong>
+          <div class="gate-order-btns"><button type="button" class="mini-btn" id="gateUpBtn" title="上移">↑</button><button type="button" class="mini-btn" id="gateDownBtn" title="下移">↓</button><button type="button" class="mini-btn danger-text" id="gateDelBtn" title="删除此层">删除</button><button type="button" class="mini-btn" id="gateCloseBtn">完成</button></div>
+        </div>
+        <div class="gate-editor-body">
+          <button type="button" class="quiet-btn atlasAccent" id="gateBrowse">搜索指标并替换本层</button>
+          <label>筛选指标<select id="gateMetricSelect"></select></label>
+          <div class="method-hint" id="gateMethod"></div>
+          <div class="two-col" id="gateCustomFields" hidden><label>列名 / 字段<input id="gateCustomField" type="text" placeholder="如 MolWt"></label><label>单位<input id="gateCustomUnit" type="text" placeholder="如 g/mol"></label></div>
+          <div id="atlasParams" hidden></div>
+          <div id="phaseOptions" class="phase-options" hidden><small id="phaseHint"></small><label><input type="checkbox" id="phaseEstimate"> 缺数据时用 Joback 估算</label><small id="phaseEstimateHint">默认关闭。查不到的分子归入「缺数据」，不进入下一轮。</small></div>
+          <label id="gateElementWrap" hidden>统计元素<select id="gateElementSelect"></select><small>按原子数筛选。H 包含隐式氢。排除该元素时，清空下限并将上限设为 0。</small></label>
+          <label id="gateSmartsWrap" hidden>SMARTS 子结构表达式<input id="gateSmartsInput" type="text" placeholder="例如 [C;X4]-[O;X2;H0]-[C;X4]"></label>
+          <div id="gateIonWrap" hidden>配位中心离子<div class="peer-pills"><button type="button" data-ion="Li+">Li⁺</button><button type="button" data-ion="Na+">Na⁺</button><button type="button" data-ion="K+">K⁺</button><button type="button" data-ion="Zn2+">Zn²⁺</button><button type="button" data-ion="Mg2+">Mg²⁺</button></div><small>ΔE = E(复合物) - E(分子) - E(离子)，负值越负代表配位结合越强</small></div>
+          <div id="gateProtocolWrap" hidden>
+            <label>量化计算协议（泛函 / 基组）<input id="gateProtocolInput" type="text" placeholder="例如 B3LYP/6-31G(d) Opt"></label>
+            <div class="peer-pills"><button type="button" data-protocol>B3LYP/6-31G(d) Opt</button><button type="button" data-protocol>B3LYP/6-311+G(d,p) Opt EmpiricalDispersion=GD3BJ</button><button type="button" data-protocol>M062X/6-311+G(d,p) Opt</button></div>
+          </div>
+          <div class="two-col"><label id="gateMinLabel">下限 ≥<input id="gateMinInput" type="number" step="any" placeholder="不限"></label><label id="gateMaxLabel">上限 ≤<input id="gateMaxInput" type="number" step="any" placeholder="不限"></label></div>
+          <small class="gate-accel-hint" id="gateAccelHint" hidden>⚡ 已接入本地量化缓存库：同分子算一次自动复用 HOMO / LUMO / 偶极矩 / ESP 与单分子能量。</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="emergent-tray" id="emergentTray">
+      <div class="tray-head"><div><h2 id="trayTitle">漏斗产出分子</h2><span class="tray-sub" id="traySubtitle">经多级滤网收敛后的候选分子结构</span></div><button type="button" class="link-btn" id="goAllMolsBtn">浏览全部候选分子 →</button></div>
+      <div class="spout-mol-strip" id="spoutMolStrip"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 分子 -->
+  <section class="tab-panel" id="panel-molecules" hidden>
+    <div class="view-container">
+      <div class="mol-studio-bar">
+        <div class="segmented-bar" id="molStatePills" role="group" aria-label="按状态筛选">
+          <button type="button" class="seg-item active" data-state="all">全部</button><button type="button" class="seg-item" data-state="accepted">已入选</button><button type="button" class="seg-item" data-state="rejected">已淘汰</button><button type="button" class="seg-item" data-state="waiting">待计算</button><button type="button" class="seg-item" data-state="failed">失败</button><button type="button" class="seg-item" data-state="missing" hidden>缺数据</button><button type="button" class="seg-item" data-state="invalid">无效</button>
+        </div>
+        <div class="mol-right-tools">
+          <button type="button" class="stage-filter-chip" id="clearStageFilter" hidden>轮次过滤 ✕</button>
+          <label class="toggle-inline" id="smartsSwitchWrap" hidden><input type="checkbox" id="smartsHighlight" checked><span>高亮子结构</span></label>
+          <input type="search" id="molSearch" class="search-field" placeholder="搜索 ID、SMILES 或备注…" aria-label="搜索分子">
+          <div class="segmented-bar compact"><button type="button" class="seg-item active" id="viewGridBtn">卡片</button><button type="button" class="seg-item" id="viewTableBtn">列表</button></div>
+        </div>
+      </div>
+      <div class="mol-meta-line"><span id="molCountBadge">加载中…</span><div class="pager-inline"><button type="button" class="quiet-btn" id="molExportCsvBtn">导出结果 (.csv)</button><button type="button" class="quiet-btn" id="molDftFilesBtn">DFT 文件 (.zip)</button><button type="button" class="quiet-btn" id="molPrev">上一页</button><span id="molPageInfo">1 / 1</span><button type="button" class="quiet-btn" id="molNext">下一页</button></div></div>
+      <div class="mol-grid" id="molGrid"></div>
+      <div class="surface-card table-card" id="molTableWrap" hidden>
+        <table class="clean-table"><thead><tr><th>结构</th><th>分子 ID</th><th>SMILES</th><th>分子式与理化性质</th><th>状态</th><th>阶段备注</th></tr></thead><tbody id="mols"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 算力 -->
+  <section class="tab-panel" id="panel-compute" hidden>
+    <div class="view-container narrow">
+      <div class="compute-hero">
+        <div><span class="eyebrow">算力调度中心</span><h1 class="chart-headline" id="computeHeadline">本机计算</h1><p id="umaState" class="chart-subline" hidden></p><p class="chart-subline">默认使用本机 CPU 多核计算，也支持通过 SSH 接入自有超算或 Slurm / PBS 集群。</p></div>
+        <button type="button" class="accent-btn" id="computePairBtn">接入自有超算</button>
+      </div>
+      <div id="directComputeRoot"></div>
+      <div class="compute-bento">
+        <div class="surface-card compute-main-card">
+          <div id="computeStage" class="compute-stage" hidden><div><strong id="computeStageTitle"></strong><p id="computeStageInfo"></p><p id="computeStageHint"></p></div><button type="button" class="quiet-btn mini-btn" id="fastPreview" hidden>xTB 快速预筛</button><button type="button" class="quiet-btn mini-btn" id="backToStage">返回漏斗</button></div>
+          <div class="card-row-between">
+            <div class="segmented-bar" id="activeTargetSwitch" role="group" aria-label="选择当前主力算力通道"><button type="button" class="seg-item active" data-target="desktop">本机计算</button><button type="button" class="seg-item" data-target="ssh">个人 SSH</button><button type="button" class="seg-item" id="platformTarget" data-target="shared" hidden>共享超算</button></div>
+            <span class="node-pill" id="computeNodeBadge">检测中</span>
+          </div>
+          <div class="telemetry-big" id="computeNodeTitle">正在读取算力状态</div>
+          <p class="telemetry-desc" id="computeNodeDesc">切换算力只影响后续提交，已派发的任务继续运行。</p>
+          <p class="telemetry-desc" id="platformHint" hidden></p>
+          <div class="capability-tags" id="computeCapabilities"></div>
+          <div class="live-dispatch-panel" id="dispatchBox" hidden>
+            <div class="card-row-between"><strong id="dispatchText">正在处理计算任务…</strong><span class="mono-rate" id="dispatchRateText"></span></div>
+            <div class="mouth-track"><div class="mouth-fill" id="dispatchBarFill"></div></div>
+          </div>
+          <div class="card-actions-row"><button type="button" class="accent-btn" id="dispatchBtn" disabled>开始计算</button><button type="button" class="quiet-btn" id="stopDispatchBtn" style="color:var(--sig-drop)" hidden>取消任务</button><button type="button" class="quiet-btn" id="pingWorkerBtn">刷新状态</button><button type="button" class="quiet-btn" id="computeExportCsvBtn">导出结果 (.csv)</button><button type="button" class="quiet-btn" id="computeDftFilesBtn">DFT 文件 (.zip)</button></div>
+        </div>
+        <div class="surface-card accel-quiet-card">
+          <span class="eyebrow">本地量化缓存库 · 一算多用</span>
+          <div class="telemetry-big" id="accelHitHeadline">量化缓存引擎就绪</div>
+          <p class="telemetry-desc" id="accelHitDesc">自动保存已有的量化结果。分子、指标和计算协议匹配时直接复用，缺少的指标由你确认后计算。</p>
+          <div class="accel-kv-list">
+            <div class="kv-row"><span>已缓存分子构象</span><strong id="accelCacheCount">—</strong></div>
+            <div class="kv-row"><span>指标覆盖明细</span><strong id="vaultCoverage">—</strong></div>
+            <div class="kv-row"><span>当前项目免算命中</span><strong id="accelProjectSaved">—</strong></div>
+            <div class="kv-row"><span>本机缓存盘剩余</span><strong id="accelDiskFree">—</strong></div>
+          </div>
+        </div>
+      </div>
+      <details class="surface-card manual-disclosure">
+        <summary>手动文件交换与结果导出（JSONL / Slurm 离线包 / CSV 报表）</summary>
+        <div class="manual-body">
+          <div class="card-actions-row"><button type="button" class="quiet-btn" id="tasks">下载待算任务包</button><label class="quiet-btn file-label">导入回执 (.jsonl)<input id="results" type="file" accept=".jsonl"></label><button type="button" class="quiet-btn" id="retry">重试失败任务</button><button type="button" class="accent-btn" id="report">导出筛选明细 (.csv)</button></div>
+          <p class="dir-footnote">当前空间　<code id="dir"></code></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TAB 5: 绘图 -->
+  <section class="tab-panel" id="panel-figure" hidden><div id="figureStudioRoot"></div></section>
+</main>
+
+<div id="chartTooltip" class="floating-tooltip" hidden></div>
+
+<!-- SHEET 1: 配对算力设备 -->
+<dialog id="pairModal" class="apple-sheet">
+  <form id="pairForm">
+    <div class="sheet-head"><h2>选择计算资源</h2><button type="button" class="close-btn close">完成</button></div>
+    <div class="sheet-body">
+      <div class="segmented-bar full" id="pairTabSwitch"><button type="button" class="seg-item active" data-pair-tab="desktop">本机计算</button><button type="button" class="seg-item" data-pair-tab="ssh">个人 SSH</button><button type="button" class="seg-item" data-pair-tab="shared" id="pairPlatformTab" hidden>共享超算</button></div>
+      <div id="pairDesktopPane" class="pair-pane">
+        <div class="sheet-tip"><strong>本机多核 CPU 计算</strong><br>无需配对。结构初筛与缓存匹配完成后，点击「开始计算」才会提交本轮任务。结果自动保存并缓存到本地目录。</div>
+        <p class="telemetry-desc">切换仅影响后续提交。正在运行的任务继续使用原来的计算资源。</p>
+      </div>
+      <div id="pairPlatformPane" class="pair-pane" hidden></div>
+      <div id="pairSshPane" class="pair-pane" hidden>
+        <div class="sheet-tip">用于接入你有权使用的个人服务器或实验室超算（支持内网 / 公网 / Tailscale 地址）。请将下方公钥添加到目标主机的 authorized_keys，首次连接会记住主机密钥。</div>
+        <button type="button" class="quiet-btn" id="getKeyBtn">生成或查看我的 SSH 公钥</button>
+        <label id="keyWrap" hidden>本机 MolScreen 专用 SSH 公钥<textarea id="sshPublicKey" readonly rows="3" spellcheck="false"></textarea></label>
+        <div class="three-col-host"><label>超算登录地址<input id="sHost" type="text" placeholder="如 login.example.edu"></label><label>用户名<input id="sUser" type="text" placeholder="如 ubuntu"></label><label>端口<input id="sPort" type="number" min="1" max="65535" value="22"></label></div>
+        <label>远端执行方式</label>
+        <div class="segmented-bar full" id="sshModeSwitch"><button type="button" class="seg-item active" data-ssh-mode="direct">单机后台直跑</button><button type="button" class="seg-item" data-ssh-mode="slurm">Slurm 队列 (sbatch)</button><button type="button" class="seg-item" data-ssh-mode="pbs">PBS 队列 (qsub)</button></div>
+        <div class="two-col"><label>远端工作目录<input id="sRemoteDir" type="text" value="~/molscreen-jobs"></label><label>远端 Python 环境路径<input id="sPython" type="text" value="python3" placeholder="如 /opt/conda/bin/python"></label></div>
+        <div class="two-col"><label>队列附加参数（Slurm / PBS 可选）<input id="sSchedArgs" type="text" placeholder="如 -p compute -c 4"></label><label>远端 Multiwfn 路径（用于表面 ESP 提取，可留空自动探测）<input id="sMultiwfnExe" placeholder="如 /opt/Multiwfn/Multiwfn_noGUI"></label><label>远端外部量化脚本（留空默认 Gaussian）<input id="sExternalWorker" type="text" placeholder="可留空"></label></div>
+      </div>
+      <div id="sshResources" hidden>
+        <div class="two-col"><label>超算 Gaussian 核数<input id="wGaussianNproc" type="number" min="1" max="1024" value="4"></label><label>内存 (GB)<input id="wGaussianMem" type="number" min="1" max="8192" value="8"></label></div>
+        <p class="telemetry-desc">请确保核数和内存在队列申请额度内。超算需备有 Python、RDKit 和对应计算程序。</p>
+        <div class="shared-dispatch-bar"><label class="inline-num">单批推送条数<input id="wBatchSize" type="number" min="1" max="10000" step="1" value="10"></label><span class="telemetry-desc">仅连续提交本轮的批次</span></div>
+      </div>
+      <div id="pairProbeBox" class="probe-feedback" hidden></div>
+    </div>
+    <div class="sheet-foot"><span class="error-msg" id="pairError"></span><div class="foot-btns"><button type="button" class="quiet-btn" id="testPairBtn">测试连通性</button><button type="submit" class="accent-btn" id="savePairBtn">使用本机计算</button></div></div>
+  </form>
+</dialog>
+
+<!-- SHEET 2: 分子高清结构与轨迹详情 -->
+<dialog id="molModal" class="apple-sheet wide">
+  <div class="sheet-head"><div class="mol-sheet-title"><h2 id="modalMolId">分子详情</h2><span class="status-badge" id="modalMolState"></span></div><div style="display:flex;align-items:center;gap:8px"><button type="button" class="quiet-btn" id="modalMolDftBtn">下载 DFT 文件</button><button type="button" class="close-btn close">关闭</button></div></div>
+  <div class="sheet-body mol-detail-grid">
+    <div class="mol-hd-frame"><img id="modalMolImg" alt="分子 2D 结构"></div>
+    <div class="mol-info-col">
+      <div class="smiles-bar"><code id="modalMolSmiles"></code><button type="button" class="mini-btn" id="copySmilesBtn">复制</button></div>
+      <small class="phase-origin">RDKit · 结构描述符</small>
+      <div class="prop-grid" id="modalMolProps"></div>
+      <div id="purchaseInfo" class="atlasExtra" hidden></div>
+      <section id="modalQm9" hidden><small class="phase-origin" id="modalQm9Source"></small><div class="prop-grid" id="modalQm9Props"></div></section>
+      <h3 class="sub-heading">多级筛选轨迹</h3>
+      <div class="trajectory-list" id="modalMolHistory"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- SHEET 3: 高级规则 JSON & 指标库 & AI 助手 -->
+<dialog id="jsonModal" class="apple-sheet">
+  <div class="sheet-head"><h2>筛选规则 JSON</h2><button type="button" class="close-btn close">完成</button></div>
+  <div class="sheet-body"><label class="quiet-btn file-label">从本机导入 .json 规则文件<input id="rulesFile" type="file" accept=".json"></label><textarea id="rulesJsonText" spellcheck="false" aria-label="筛选规则 JSON"></textarea><p class="error-msg" id="jsonModalError"></p></div>
+  <div class="sheet-foot"><span></span><button type="button" class="accent-btn" id="applyJsonBtn">应用规则至漏斗</button></div>
+</dialog>
+
+<dialog id="atlas" aria-labelledby="atlasTitle">
+  <div class="atlasHead"><div><h2 id="atlasTitle">指标库</h2><small id="atlasSub"></small></div><button type="button" class="quiet-btn" id="atlasClose">关闭</button></div>
+  <div id="atlasBody"></div><div id="atlasMsg" role="status" hidden></div>
+</dialog>
+
+<button id="labOpen" aria-controls="lab" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m10 2 2.4 7.6L20 12l-7.6 2.4L10 22l-2.4-7.6L0 12l7.6-2.4zM20 0l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>AI 助手</button>
+<aside id="lab" aria-label="MolScreen 助手" hidden>
+  <header><div><b>MolScreen AI 助手</b><small id="labContext"></small></div><button id="labClose" aria-label="收起助手">×</button></header>
+  <nav aria-label="助手功能"><button data-pane="ask">设计与问答</button><button data-pane="inspect">分析</button><button data-pane="files">数据</button><button data-pane="api">API 设置</button></nav>
+  <div id="labBody">
+    <section id="ask">
+      <div class="labTitle">你希望改善哪项性能？</div><small id="labExampleHint">示例（点击填入）</small>
+      <div id="labExamples" aria-label="电解液应用示例"></div><div id="labTools"></div>
+      <label for="labText">筛选目标与工况</label>
+      <textarea id="labText" maxlength="1600" rows="4" placeholder="其他情况请输入，例如希望在 60 °C 下改善循环寿命。可补充正负极材料、锂盐、溶剂和工作电压。"></textarea>
+      <div class="labRow"><select id="labMode" aria-label="选择模型"><option value="personal">个人 API</option></select><button id="labSend" disabled>仅提问</button></div>
+      <button class="labPrimary" id="aiStart" disabled>AI 设计方案</button>
+      <small id="aiScopeNote">只生成可编辑方案，不启动筛选或计算。</small><small id="labHint"></small>
+      <div id="labAnswer" aria-live="polite"></div>
+    </section>
+    <section id="inspect" hidden></section><section id="files" hidden></section><section id="api" hidden></section>
+  </div>
+  <div id="labMsg" role="status" hidden></div>
+</aside>
+</body>
+</html>

@@ -1,0 +1,3 @@
+[
+  {"name":"分子量 ≤ 250 g/mol（示例）","source":"column","field":"MolWt","unit":"g/mol","max":250}
+]

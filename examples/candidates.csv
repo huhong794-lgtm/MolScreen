@@ -1,0 +1,8 @@
+id,smiles,name,available
+m01,COCCCCCC,Hexyl methyl ether,1
+m02,CCOCC,Diethyl ether,1
+m03,CCO,Ethanol,1
+m04,C1CCOC1,Tetrahydrofuran,1
+m05,CC(=O)OCC,Ethyl acetate,1
+m06,c1ccccc1,Benzene,0
+

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "脂肪醚结构",
+    "source": "rdkit",
+    "field": "smarts_match",
+    "unit": "0/1",
+    "params": {
+      "smarts": "[C;X4]-[O;X2;H0]-[C;X4]"
+    },
+    "min": 1
+  },
+  {
+    "name": "Crippen log P 范围",
+    "source": "rdkit",
+    "field": "crippen_logp",
+    "unit": "1",
+    "min": 0,
+    "max": 4
+  },
+  {
+    "name": "TPSA 演示上限",
+    "field": "tpsa",
+    "source": "rdkit",
+    "unit": "A^2",
+    "max": 20
+  }
+]

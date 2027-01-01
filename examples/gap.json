@@ -1,0 +1,3 @@
+[
+  {"name":"HOMO–LUMO 能隙 ≥ 5 eV（演示阈值）","source":"column","field":"gap_eV","unit":"eV","min":5}
+]

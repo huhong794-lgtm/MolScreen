@@ -1,0 +1,53 @@
+/* ===== MolScreen Publication Figure Studio (Scheme A · Native Vector SVG) ===== */
+#panel-figure { width: 100% }
+.figShell { max-width: 1580px; margin: 0 auto; padding: 6px 0 24px; display: flex; flex-direction: column; gap: 14px; font-variant-numeric: tabular-nums }
+.figTopbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.figIdentity { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap }
+.figIdentity h1 { margin: 0; font-size: 19px; font-weight: 680; letter-spacing: -0.025em; color: var(--text-primary) }
+.figIdentity span { font-size: 13px; color: var(--text-secondary) }
+.figExportBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap }
+.figExportBar button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--separator-strong); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 12.5px; font-weight: 580; cursor: pointer; white-space: nowrap; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease }
+.figExportBar button:hover { background: var(--bg-control); border-color: var(--accent-beam) }
+.figExportBar button:active { transform: scale(0.98) }
+.figExportBar button.figPrimary { background: var(--accent); border-color: var(--accent); color: #ffffff }
+.figExportBar button.figPrimary:hover { background: var(--accent-hover); border-color: var(--accent-hover) }
+.figExportBar button.figSoft { background: var(--accent-glow); border-color: transparent; color: var(--accent) }
+.figExportBar button.figSoft:hover { border-color: var(--accent-beam) }
+.figGrid { display: grid; grid-template-columns: 292px minmax(0, 1fr); gap: 16px; align-items: start }
+.figSidebar { background: var(--bg-surface); border: 1px solid var(--separator); border-radius: 18px; box-shadow: var(--shadow-surface); padding: 14px 15px 16px; display: grid; gap: 14px; max-height: calc(100dvh - 150px); overflow: auto; scrollbar-width: thin }
+.figGroup { display: grid; gap: 8px }
+.figGroup + .figGroup { padding-top: 12px; border-top: 1px solid var(--separator) }
+.figGroupTitle { font-size: 11.5px; font-weight: 660; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-tertiary); display: flex; align-items: center; justify-content: space-between }
+.figTypePills { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+.figTypePills button { min-height: 33px; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--separator); background: var(--bg-mol-frame); color: var(--text-secondary); font: inherit; font-size: 12.5px; font-weight: 560; cursor: pointer; transition: all 0.16s ease }
+.figTypePills button:hover { color: var(--text-primary); border-color: var(--separator-strong) }
+.figTypePills button.active { background: var(--accent-glow); border-color: var(--accent-beam); color: var(--accent); font-weight: 640 }
+.figField { display: grid; gap: 4px }
+.figField label { font-size: 12px; font-weight: 560; color: var(--text-secondary) }
+.figField select, .figField input[type="text"], .figField input[type="number"] { width: 100%; min-height: 32px; padding: 5px 9px; border-radius: 9px; border: 1px solid var(--separator-strong); background: var(--bg-mol-frame); color: var(--text-primary); font: inherit; font-size: 12.5px }
+.figField select:focus, .figField input:focus { outline: none; border-color: var(--accent-beam); box-shadow: 0 0 0 3px var(--accent-glow) }
+.figRow { display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.figRow > select, .figRow > input { flex: 1; min-width: 0 }
+.figCheck { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-primary); cursor: pointer }
+.figCheck input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer }
+.figMiniBtns { display: flex; flex-wrap: wrap; gap: 6px }
+.figMiniBtns button { min-height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--separator-strong); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 12px; font-weight: 560; cursor: pointer }
+.figMiniBtns button:hover { border-color: var(--accent-beam); color: var(--accent) }
+.figHint { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-tertiary) }
+.figStageCard { background: var(--bg-surface); border: 1px solid var(--separator); border-radius: 18px; box-shadow: var(--shadow-surface); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.figPaperWrap { position: relative; width: 100%; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 14px; border-radius: 14px; background: repeating-conic-gradient(rgba(120, 128, 144, 0.06) 0% 25%, transparent 0% 50%) 50% / 18px 18px; border: 1px solid var(--separator); min-height: 520px }
+#figMasterSvg { display: block; max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.06); user-select: none; -webkit-user-select: none }
+#figMasterSvg .fig-pt { cursor: pointer; transition: opacity 0.12s ease }
+#figMasterSvg .fig-callout { cursor: grab }
+#figMasterSvg .fig-callout.dragging { cursor: grabbing }
+.figStageFoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary) }
+.figEmptyState { padding: 56px 24px; text-align: center; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 10px }
+.figEmptyState h3 { margin: 0; font-size: 16px; color: var(--text-primary) }
+.figEmptyState p { margin: 0; max-width: 440px; font-size: 13.5px; line-height: 1.6 }
+.figTooltip { position: fixed; z-index: 420; pointer-events: none; background: rgba(20, 23, 29, 0.94); color: #f5f5f7; padding: 8px 11px; border-radius: 10px; font-size: 12px; line-height: 1.45; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34); max-width: 280px; border: 1px solid rgba(255, 255, 255, 0.12) }
+.figTooltip b { color: #5eead4 }
+.figTooltip code { display: block; font-family: var(--font-mono); font-size: 11px; color: #cbd5e1; margin-top: 2px; word-break: break-all }
+@media (max-width: 1020px) {
+  .figGrid { grid-template-columns: 1fr }
+  .figSidebar { max-height: none }
+}

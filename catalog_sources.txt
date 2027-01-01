@@ -1,0 +1,111 @@
+Data for the MolScreen local property lookup
+chemicals 1.5.2, https://chemicals.readthedocs.io/ (CRC, Perry, IEC 2010, NFPA 2008, IUPAC, Yaws, HSP compilations, IPCC AR6, ODP2). Source and units displayed per result. Not a current regulatory database.
+OPERA_Data.zip at https://github.com/kmansouri/OPERA/tree/01b07c769dd86eadb71843e057783a64a364c885 (Mansouri et al., doi:10.1186/s13321-018-0263-1). Observation fields pKa_a, pKa_b, LogBCF, Ready_Biodeg and CATMoS_LD50_mgkg. No consensus model outputs. Lookup by unambiguous canonical structure. Imported values take precedence. 
+MIT License
+
+Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021 Caleb Bell <Caleb.Andrew.Bell@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+PubChem PUG-View https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/annotations/heading/GHS%20Classification/JSON?page=1
+Headings: GHS Classification, Viscosity, Flash Point, Autoignition Temperature, Surface Tension, Vapor Pressure.
+Single linked CID only. H-statements are a union of reported codes, not consensus classifications. No negative CMR inference. Match explicit temperatures, normalize units, omit conflicting results at the same temperature, use closed cup only for PubChem flash point. Annotations are not independently verified measurements.
+Non-PubChem libraries: exact canonical structure mapping via chemicals identifier tables with matching InChIKey and one unique CID. Source records may overlap.
+
+Materials extension
+BigSolDB 2.0, Krasnov et al., https://zenodo.org/records/15094979 (CC BY 4.0).
+Joung et al., DB for chromophore v3, https://doi.org/10.6084/m9.figshare.12045567.v3 (CC BY 4.0).
+Canonical single-solvent subsets, per-condition medians, temperature K converted to °C for BigSolDB.
+PolySol, https://github.com/cstubb/PolySol (MIT). Solvent labels, excluding ambiguous values.
+KRAKEN https://descriptor-libraries.molssi.org/kraken/ · CSV 自备，按标准表映射位阻字段，记录定义与来源。
+QM9, Ramakrishnan et al., https://doi.org/10.6084/m9.figshare.978904 (CC BY 4.0), Morgan count MLP, 118758 training, 13196 holdout, split seed 61, deduplicated non-isomeric structures.
+ANI-2x first member, Roitberg Group, https://huggingface.co/roitberg-group/ani2x/tree/019ca2cfc20b749cba91dfdbffac2ce2aafa4a43 (MIT). Converted to NumPy for CPU inference. TorchANI https://github.com/aiqm/torchani
+https://creativecommons.org/licenses/by/4.0/
+MIT License
+
+Copyright (c) 2024 cstubb
+ANI-2x weights: Roitberg Group
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+LaMaLab, Curated Glass Transition Temperature for Polymers, https://doi.org/10.5281/zenodo.15789599 (CC BY 4.0).
+Canonicalized two-attachment PSMILES, median per structure, converted K to °C, excludes red labels. Morgan r=3 top-5 neighbors, at least 2 with similarity >=0.4 and best >=0.55. Structure-level random holdout seed 75. 1169/1467 predicted, MAE 22.45 °C. Not validation for unseen chemical families.
+Joback & Reid groups from Thermo 0.6.1 https://thermo.readthedocs.io/thermo.group_contribution.joback.html
+Perry, Poling, CRC, PSRK tables via Chemicals 1.5.2 https://chemicals.readthedocs.io/
+Sato-Riedel and Rowlinson-Bondi corresponding states correlations. Avoid critical regions and check actual phase.
+Ligand geometry uses a constructed axis opposite neighbor directions and RDKit van der Waals radii. Relative comparison only. %Vbur samples 12000 points at R=3.5 Å, excluding H. Approximate Sterimol uses axial extent from virtual metal and projected extrema with 0.5 degree steps, including H. Cone is a fixed-axis envelope, not the experimental Tolman convention.
+MIT License
+
+Copyright (C) 2016, 2017, 2018, 2019, 2020, Caleb Bell <Caleb.Andrew.Bell@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (C) 2016, 2017, 2018, 2019, 2020, 2021 Caleb Bell <Caleb.Andrew.Bell@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

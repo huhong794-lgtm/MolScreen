@@ -1,0 +1,10 @@
+[
+  {
+    "name": "库存可用",
+    "source": "column",
+    "field": "available",
+    "unit": "0/1",
+    "min": 1,
+    "max": 1
+  }
+]

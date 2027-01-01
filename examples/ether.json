@@ -1,0 +1,32 @@
+[
+  {
+    "name": "脂肪醚结构",
+    "source": "rdkit",
+    "field": "smarts_match",
+    "unit": "0/1",
+    "params": {
+      "smarts": "[C;X4]-[O;X2;H0]-[C;X4]"
+    },
+    "min": 1
+  },
+  {
+    "name": "Crippen log P 范围",
+    "source": "rdkit",
+    "field": "crippen_logp",
+    "unit": "1",
+    "min": 0,
+    "max": 4
+  },
+  {
+    "name": "Li⁺ 结合强度演示窗口",
+    "source": "external",
+    "field": "li_binding_strength",
+    "unit": "kcal/mol",
+    "min": 55,
+    "max": 80,
+    "params": {
+      "convention": "E(Li+) + E(ligand) - E(complex); positive means stronger binding",
+      "protocol": "DEMO_UNCONFIGURED"
+    }
+  }
+]

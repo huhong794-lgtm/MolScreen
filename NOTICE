@@ -1,0 +1,52 @@
+MolScreen
+Copyright 2026 MolScreen Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+===============================================================================
+THIRD-PARTY DATA, PRETRAINED WEIGHTS & ATTRIBUTION NOTICES
+===============================================================================
+
+The MolScreen source code is licensed under Apache-2.0. This repository also
+bundles compact open reference tables, example datasets, and pretrained
+numerical weights for out-of-the-box offline use. Each bundled asset remains
+subject to its respective upstream permissive open license:
+
+1. ani2x0.npz (ANI-2x Neural Network Potential Weights)
+   - Upstream: TorchANI / Roitberg Group (https://github.com/aiqm/torchani)
+   - License: MIT License
+
+2. qmnet.npz (Compact QM9 Frontier Orbital Surrogate Weights)
+   - Trained on public QM9 data (CC0 1.0)
+   - License: Apache-2.0
+
+3. catalog_data.gz & therm9.json (Thermophysical & Safety Reference Tables)
+   - Derived from Caleb Bell's `chemicals` and `thermo` libraries (MIT License),
+     OPERA / EPA CompTox public property datasets, and public GHS/PubChem
+     compilations. Detailed provenance is listed in `catalog_sources.txt` and
+     `libraries/phase_sources.txt`.
+
+4. materials8.gz (Solubility, Polymer & Optical Reference Tables)
+   - BigSolDB 2.0 (CC BY 4.0)
+   - Joung et al. Organic Optical Properties v3 (CC BY 4.0)
+   - PolySol (MIT License)
+
+5. tg9.gz (Polymer Glass Transition Temperature Reference Table)
+   - Derived from LaMaLab open polymer dataset (CC BY 4.0)
+
+6. libraries/*.csv (Compact Bundled Example Libraries)
+   - freesolv.csv: FreeSolv v0.52 (CC BY 4.0) — Mobley & Guthrie
+   - aqsoldb.csv: AqSolDB V1 (CC0 1.0) — Sorkun, Khetan & Er
+   - qm9.csv: QM9 / DeepChem subset (CC0 1.0) — Ramakrishnan et al.
+   - pcqm4mv2.csv: PCQM4Mv2 / OGB subset (CC BY 4.0) — Open Graph Benchmark
+   - coconut.csv: COCONUT 2024-10 subset (CC0 1.0) — COCONUT Team
+   - guacamol.csv: GuacaMol subset (CC BY 4.0) — Brown et al. / BenevolentAI
+   - moses.csv: MOSES subset (MIT License; upstream ZINC terms apply)
+   - pubchem_solvents.csv: PubChem curated solvent list (NCBI Public Domain)
+
+7. External Online Databases (Downloaded On Demand — Not Bundled)
+   When users stream external databases from upstream URLs (PubChem, ZINC-20,
+   SolQuest [CC BY 4.0], tmQM [MIT], QM9 [CC0], PCQM4Mv2 [CC BY 4.0],
+   COCONUT [CC0], MOSES [MIT], ANI-2x [CC BY 4.0], or ByteDance-Seed THEMol
+   [CC BY-NC 4.0, non-commercial use only]), those datasets remain governed by
+   their respective upstream licenses and terms of service.

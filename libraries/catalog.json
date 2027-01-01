@@ -1,0 +1,92 @@
+{
+  "freesolv": {
+    "name": "FreeSolv",
+    "count": 642,
+    "scope": "v0.52 全表",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://github.com/MobleyLab/FreeSolv",
+    "author": "David L. Mobley & J. Peter Guthrie",
+    "note": "实验与计算水合自由能，单位 kcal/mol。保留原始 ID、参考文献和不确定度，将分号表转换为 CSV。",
+    "preset": "hydration",
+    "sha256": "b217c5315cb8e882a07d85d1da767efa14b045ebe3a4781955daa9a14923c059"
+  },
+  "aqsoldb": {
+    "name": "AqSolDB",
+    "count": 9982,
+    "scope": "V1 全表",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://doi.org/10.7910/DVN/OVHAW8",
+    "author": "Murat Cihan Sorkun, Abhishek Khetan & Süleyman Er",
+    "note": "含实验水溶解度与 MolWt、MolLogP、TPSA 等描述符。保留全部列，将 ID、SMILES 列名改为小写。",
+    "preset": "molwt",
+    "sha256": "c5eb32ce1b737a0c53d0eb378f18a12b0134d6f330f029c721670797fa783a06"
+  },
+  "pubchem_solvents": {
+    "name": "PubChem · 溶剂与参照物",
+    "count": 27,
+    "scope": "按 CID 和名称核对的定向清单",
+    "license": "PubChem 公共数据，按来源条款",
+    "source": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest",
+    "author": "NCBI PubChem",
+    "note": "包含碳酸酯、醚、醇等。id 为 CID，MolWt 单位 g/mol。XLogP 为 PubChem 字段。",
+    "preset": "molwt",
+    "sha256": "13b98b9eb43a3b48b94144e281900e363f19947dfafea4392c3d324178e62247"
+  },
+  "moses": {
+    "name": "MOSES",
+    "count": 5000,
+    "scope": "dataset_v1.csv 开头 5,000 条",
+    "license": "MOSES 仓库许可及 ZINC 来源条款",
+    "source": "https://github.com/molecularsets/moses",
+    "author": "Polykovskiy 等",
+    "note": "ZINC Clean Leads 衍生集，原筛选分子量为 250–350 Da。ID 为源文件数据行号。",
+    "preset": "ether_tpsa",
+    "sha256": "98f0e3b439271b447a9d8fee3d255cc572abb2a8ba43ba5d72dcfee03cf6787c"
+  },
+  "guacamol": {
+    "name": "GuacaMol",
+    "count": 5000,
+    "scope": "训练集开头 5,000 条",
+    "license": "Figshare CC BY 4.0；上游 ChEMBL",
+    "source": "https://figshare.com/articles/dataset/GuacaMol_Training_SMILES/7322228",
+    "author": "Brown 等 / BenevolentAI",
+    "note": "ChEMBL 衍生的标准化 SMILES，每行一个结构，保留原顺序。",
+    "preset": "ether_tpsa",
+    "sha256": "c28ebf8c660a090ffd21491cf4c754728ad84071498b7b0b88c30ab8f79e9430"
+  },
+  "coconut": {
+    "name": "COCONUT · 天然产物",
+    "count": 5000,
+    "scope": "2024-10 版 coconut-10-2024.csv 前 5,000 条",
+    "license": "CC0 1.0",
+    "source": "https://zenodo.org/records/13897048",
+    "author": "COCONUT 团队 / V. C. Nainala 等",
+    "note": "保留来源的 CNP ID、SMILES 立体标记、分子量和 TPSA。",
+    "preset": "molwt",
+    "sha256": "e09e234c80a0b2eef6665f06b33d134c25e81760fc84c98dc5f705860b8a8ab0"
+  },
+  "qm9": {
+    "name": "QM9",
+    "count": 20000,
+    "scope": "DeepChem 性质表开头 20,000 条",
+    "license": "CC0 1.0",
+    "source": "https://github.com/deepchem/deepchem/blob/master/deepchem/molnet/load_function/qm9_datasets.py",
+    "author": "Ramakrishnan、Dral、Rupp、von Lilienfeld；DeepChem 表格",
+    "note": "含 SMILES 与性质列，无三维坐标。gap 是原始 Hartree 值，gap_eV 是单位换算值。",
+    "preset": "gap",
+    "sha256": "286a3ed36a261f6a8deb32c3496eca4ad0e42c8091dffaac8933a82e56684ca8"
+  },
+  "pcqm4mv2": {
+    "name": "PCQM4Mv2",
+    "count": 5000,
+    "scope": "官方表中前 5,000 条有能隙标签的记录",
+    "license": "CC BY 4.0",
+    "source": "https://ogb.stanford.edu/docs/lsc/pcqm4mv2/",
+    "author": "Open Graph Benchmark / PubChemQC",
+    "note": "保留零基 OGB 索引、SMILES 和 DFT HOMO–LUMO 能隙（eV）。仅收录有标签的行。",
+    "preset": "gap",
+    "sha256": "7362d7fbb0686e6f92e6057b805578b366e03e10f21b36f708dc20733843853d"
+  }
+}

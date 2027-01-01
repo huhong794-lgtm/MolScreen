@@ -1,0 +1,22 @@
+[project]
+name = "molscreen"
+version = "1.0.0"
+description = "Open-source local molecular screening, inverse design, direct quantum property computation, and MCP workbench."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "django>=5.0,<6.0",
+    "waitress>=3.0",
+    "numpy>=1.26",
+    "rdkit>=2024.3",
+]
+
+[project.optional-dependencies]
+hdf5 = [
+    "h5py>=3.10",
+]
+plotting = [
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+]
