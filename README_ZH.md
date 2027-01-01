@@ -24,10 +24,8 @@
   - 支持 RDKit / GFN2-xTB 快速预筛排序，以及手动确认的 Gaussian DFT 终验。
 - **独立分子直算（无需建漏斗）**
   - 粘贴 SMILES、CAS 号、EC 号或名称（1–200 个分子，或导入 CSV/TXT）直接提交 RDKit / xTB / DFT 计算，自动命中本地 `QC-Vault` 量化缓存避免重复计算。
-- **内置 AI 助手（自带 Key 或本地大模型）**
-  - 支持 **DeepSeek**、**OpenAI**、**Kimi** 及任意 **OpenAI 兼容自定义接口**（包括本机 **Ollama / vLLM / LiteLLM**），可在网页中配置或直接通过环境变量启用。
 - **原生本地 MCP 服务（`/mcp`）**
-  - 本地启动后自动暴露 `http://127.0.0.1:8768/mcp`（Streamable HTTP，本地零 OAuth 门槛），提供 **18 个 MCP 工具**及实时文档资源 `molscreen://guide/live`，支持 **Claude Code、Codex、OpenCode、Antigravity** 等主流 Agent 客户端一键接入。
+  - 直接用你自己的 AI Harness（**Claude Code、Codex、OpenCode、Antigravity** 等）接管工作台，无需在网页里重复配置模型 API Key。本地启动后自动暴露 `http://127.0.0.1:8768/mcp`（Streamable HTTP，本地零 OAuth 门槛），提供 **18 个 MCP 工具**及实时文档资源 `molscreen://guide/live`。
 - **科研出图工作台**
   - 一键生成 Nature 风格多面板统计与筛选漏斗图，支持导出高清 SVG/PNG 以及原始绘图 CSV 数据。
 
@@ -120,8 +118,6 @@ http://127.0.0.1:8768/mcp
 | `MOLSCREEN_PUBLIC_URL` | 对外访问 URL，用于生成网页和 MCP 返回链接（默认 `http://127.0.0.1:8768`） |
 | `MOLSCREEN_ALLOWED_HOSTS` | 可选，逗号分隔的额外允许访问主机名（Django `ALLOWED_HOSTS`） |
 | `MOLSCREEN_CPU_LIMIT` | 限制本机计算使用的最大 CPU 核心数 |
-| `DEEPSEEK_API_KEY` / `OPENAI_API_KEY` / `KIMI_API_KEY` | 预设 AI 助手 API Key，无需在界面重复填写 |
-| `MOLSCREEN_AI_API_KEY`、`MOLSCREEN_AI_BASE_URL`、`MOLSCREEN_AI_MODEL` | 接入任意 OpenAI 兼容或本地大模型（支持 `localhost` / `host.docker.internal`，本机 `http://` Ollama/vLLM 可留空 Key；局域网 HTTP 需设 `MOLSCREEN_ALLOW_HTTP_AI=1`） |
 | `MOLSCREEN_XTB_BIN` | 手动指定 `xtb` 可执行文件路径 |
 | `MOLSCREEN_FARADAY_DB` | 可选挂载只读外部预计算 DFT SQLite 数据库路径 |
 

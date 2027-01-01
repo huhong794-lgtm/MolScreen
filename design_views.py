@@ -30,7 +30,7 @@ def asset(request,name):
 
 def workspace(request):
     html=(project_views.ASSETS/"index.html").read_text(encoding="utf8")
-    html=html.replace('<script defer fetchpriority','<link rel="stylesheet" href="/design.css?v=studio1"><script defer src="/design.js?v=studio1"></script><script defer fetchpriority',1)
+    html=html.replace('<script defer fetchpriority','<link rel="stylesheet" href="/design.css?v=studio1"><script defer src="/design.js?v=oss-2"></script><script defer fetchpriority',1)
     html=html.replace('class="starting"','class="starting idMode"',1).replace('分子筛选工作台','逆向设计',1)
     return HttpResponse(html)
 
@@ -47,9 +47,6 @@ def api(request):
             import fast_screen
             return JsonResponse(dict(metrics=engine.metrics(),ops=chem.OPS,groups=chem.GROUPS,frags=chem.FRAGS,
                                      fast=fast_screen.available(),sides=chem.SIDE,ions=list(engine.qc_vault.ION_SPECS)))
-        if op=="suggestGoals":
-            import design_advisor
-            return JsonResponse(design_advisor.advise(request.user,data))
         if op=="importSeed":
             import design_import
             matches=design_import.lookup(data["smi"])

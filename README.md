@@ -24,10 +24,8 @@ No accounts, no cloud lock-in, no login wall — clone, install, and run locally
   - Explore derivatives on a live **evolution tree** with fast RDKit / GFN2-xTB pre-screening, active learning, and gated DFT final verification.
 - **Standalone Direct Molecule Compute**
   - Submit 1–200 molecules directly (SMILES / CAS / EC / name or CSV/TXT) for RDKit, GFN2-xTB, or Gaussian DFT evaluation with automatic local SQLite quantum cache reuse (`QC-Vault`).
-- **Built-in AI Copilot (BYO API or Local LLM)**
-  - Supports **DeepSeek**, **OpenAI**, **Kimi**, and any **OpenAI-compatible Custom endpoint** (including local **Ollama** / **vLLM** / **LiteLLM**). Configure via the web UI or environment variables (`DEEPSEEK_API_KEY`, `OPENAI_API_KEY`, `MOLSCREEN_AI_API_KEY`).
 - **Native Local MCP Server (`/mcp`)**
-  - Exposes **18 MCP tools** + live server guide (`molscreen://guide/live`) over Streamable HTTP at `http://127.0.0.1:8768/mcp` with zero OAuth setup required locally.
+  - Bring your own AI harness — no duplicate API key configuration inside MolScreen. Exposes **18 MCP tools** + live server guide (`molscreen://guide/live`) over Streamable HTTP at `http://127.0.0.1:8768/mcp` with zero OAuth setup required locally.
   - Compatible with **Claude Code**, **Codex**, **OpenCode**, **Antigravity**, and any MCP-capable client.
 - **Publication Figure Studio**
   - Generate Nature-styled multi-panel screening & evolution charts and export SVG/PNG figures alongside raw plotting CSV data.
@@ -121,8 +119,6 @@ MolScreen runs out of the box with pure Python + RDKit. To unlock semi-empirical
 | `MOLSCREEN_PUBLIC_URL` | External URL used for clickable web & MCP links (default: `http://127.0.0.1:8768`) |
 | `MOLSCREEN_ALLOWED_HOSTS` | Optional comma-separated extra hostnames allowed by Django `ALLOWED_HOSTS` |
 | `MOLSCREEN_CPU_LIMIT` | Maximum local CPU threads used for compute workers |
-| `DEEPSEEK_API_KEY` / `OPENAI_API_KEY` / `KIMI_API_KEY` | Auto-enable the built-in AI assistant without typing keys in the UI |
-| `MOLSCREEN_AI_API_KEY`, `MOLSCREEN_AI_BASE_URL`, `MOLSCREEN_AI_MODEL` | Connect any OpenAI-compatible or local LLM endpoint (`localhost` / `host.docker.internal`; API key optional for local `http://` Ollama/vLLM; set `MOLSCREEN_ALLOW_HTTP_AI=1` for LAN HTTP endpoints) |
 | `MOLSCREEN_XTB_BIN` | Explicit path to the `xtb` executable |
 | `MOLSCREEN_FARADAY_DB` | Optional path to a read-only external precomputed DFT SQLite database |
 

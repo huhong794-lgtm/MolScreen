@@ -15,7 +15,7 @@ window.MSDesign=(()=>{
  const palette=["#0c9386","#0284c7","#8866da","#c98822","#d06379","#5976aa","#688e3c"], PAGE_SIZE=8;
  let options,S,name="",focus="M0",sample,marks={},picToken=0,busy=false,auto=false,scheduled,checked=new Set(),picked=new Set();
  let activeGroup=null,trayPage=0,trayQuery="",groupCatalog=[],zoom=1,view="state",listPage=0,extraCfg={rate:20,budget:2000,rounds:3,patience:2};
- let convo=[],seedSource,scopeInfo,zoomSeed=1,treeW=0,treeH=0;
+ let seedSource,zoomSeed=1,treeW=0,treeH=0;
 
  const node=id=>S.nodes[id], all=()=>Object.values(S.nodes), main=()=>$("idRoot");
  const visible=n=>!n.skip&&(!n.parent||visible(node(n.parent)));
@@ -78,7 +78,7 @@ window.MSDesign=(()=>{
    if(name&&config.designs.includes(name))await send("read");else{name="";await draft(parentSmi||"Clc1ncccn1");if(parentSmi)await inspect(true)}
  }
 
- /* ---- Draft Studio: Parent Seed, A-F Operations, Goals & AI Copilot ---- */
+ /* ---- Draft Studio: Parent Seed, A-F Operations & Goals ---- */
  function combinations(){
    const c=S?S.cfg:settings(),seq=[],depth=c.mode==="single"?1:c.mode==="order"?c.order.length:c.depth;
    if(!Number.isInteger(depth)||depth<1||depth>6||(c.mode==="free"&&depth>4))throw Error("请检查连续修改次数或自定义顺序");
@@ -150,13 +150,10 @@ window.MSDesign=(()=>{
    for(const k of ["frags","groups","sides","elements"])d[k]=pref(k).value.trim().split(/\s+/).filter(Boolean);
    return d;
  }
- function talk(who,text){const line=document.createElement("div");line.className="diBubble "+who;line.textContent=text;pref("Thread").append(line);pref("Thread").scrollTop=pref("Thread").scrollHeight}
- function resetTalk(){convo=[];pref("Thread").replaceChildren();talk("bot","想改善这个分子的哪些性能？告诉我目标、数值范围或优先级，我会把它们整理成可编辑的指标。")}
  function syncDraft(){
-   const n=marks.allow.length,qText=pref("Query").value.trim(),gLen=goals().length,b=main().querySelector('[data-do="create"]');
-   pref("Ask").disabled=!sample||!n;
-   pref("Ready").textContent=!sample?"先导入母体":!n?"在结构上点选修改位置":qText?"将先请 AI 解析目标，再生成组合":gLen?`已选 ${n} 个位点 · ${gLen} 项指标 · 仅生成候选`:"请描述性能目标或手动添加指标";
-   b.disabled=!sample||!n||!q("[data-op]:checked").length||(!gLen&&!qText);b.textContent=qText?"AI 解析并生成组合 →":"生成全部组合 →";
+   const n=marks.allow.length,gLen=goals().length,b=main().querySelector('[data-do="create"]');
+   pref("Ready").textContent=!sample?"先导入母体":!n?"在结构上点选修改位置":gLen?`已选 ${n} 个位点 · ${gLen} 项指标 · 仅生成候选`:"请点击右侧「＋ 添加指标」设定性能目标";
+   b.disabled=!sample||!n||!q("[data-op]:checked").length||!gLen;b.textContent="生成全部组合 →";
    pref("Count").textContent=n+" 个可改";pref("Locked").textContent=(sample?sample.atoms.length-n:0)+" 个保护";
    pref("SiteList").textContent=sample&&n?marks.allow.map(i=>sample.atoms[i]+(i+1)).join("  ·  "):"点击原子选中，再点一次取消";
    const ops=q("[data-op]:checked").length,depth=+pref("depth").value;let sum=0,ways=1;
@@ -171,33 +168,12 @@ window.MSDesign=(()=>{
    $("idTools").innerHTML='<div><em>02</em> 选择修改位点</div><div class="idRow"><b id="idFormula"></b>'+btn("−","outSeed")+btn("＋","inSeed")+'</div>';
    $("idTree").innerHTML='<div id="diDrawing"></div>';
    $("idLegend").innerHTML=`<div class="idRow"><b id="diCount"></b><b id="diLocked"></b></div><div id="diSiteList"></div><div class="idRow">${btn("全选","selectAll")}${btn("清空","clear")}</div>`;
-   $("idRight").insertAdjacentHTML("afterbegin",heading("AI 设计助手","03")+`<div class="idPad diChat"><div id="diThread" role="log"></div><div class="idRow diSamples">${btn("提高水溶性","idea:0")}${btn("增强锌配位","idea:1")}${btn("调控能隙","idea:2")}</div><div class="diCompose"><textarea id="diQuery" rows="3" maxlength="1200" placeholder="例如，提高水溶性，分子量不超过 200，尽量增大能隙"></textarea><div class="idRow"><select id="diScope" aria-label="模型来源"><option value="personal">个人 API</option></select><button id="diAsk" type="button" data-do="ask" class="accent-btn">发送 ↑</button></div></div><small id="diQuota"></small><small>仅在发送或 AI 生成时，将母体、位点及对话提交给所选模型。</small></div>`);
    const gWrap=pref("Goals").parentElement,gHead=gWrap.previousElementSibling;
-   gHead.querySelector("h2").textContent="性能指标";gHead.querySelector("small").textContent="可编辑";
-   gWrap.querySelector("button").textContent="＋ 手动添加指标";gWrap.querySelector(":scope > small").textContent="硬约束用于最终判定，数值变化以母体为基准。";
+   gHead.querySelector("h2").textContent="性能指标";gHead.querySelector("small").textContent="03";
+   gWrap.querySelector("button").textContent="＋ 添加指标";gWrap.querySelector(":scope > small").textContent="硬约束用于最终判定，数值变化以母体为基准。";
    $("idFoot").querySelector("span").id="diReady";pref("mode").insertAdjacentHTML("afterend",'<small id="diWays"></small>');
-   pref("core").checked=false;resetTalk();
-   request("/api/copilot").then(info=>{
-     if(!pref("Scope"))return;scopeInfo=info;
-     const sel=pref("Scope"),saved=info.personal?.saved||{};
-     const provs=Object.keys(saved);
-     if(provs.length){sel.innerHTML=provs.map(p=>`<option value="personal:${esc(p)}">${esc(p)} (${esc(saved[p].model||"")})</option>`).join("")}
-     sel.onchange=()=>{const r=scopeInfo.personal;pref("Quota").textContent=r?.ready?((r.model||r.provider)+" · 已就绪"):"尚未配置 API Key，可在右上角 AI 助手 → API 设置填写或配置环境变量。"};
-     sel.onchange();
-   }).catch(()=>{});
-   pref("Query").onkeydown=e=>{if(!e.isComposing&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();guard(()=>ask())}};
-   pref("Query").oninput=pref("limit").oninput=syncDraft;$("idLeft").onchange=$("idRight").onchange=()=>{if(!S)syncDraft()};
- }
-
- async function ask(){
-   const query=pref("Query").value.trim();if(!sample||!marks.allow.length)throw Error("请先点选修改位置");if(!query)throw Error("请描述希望改善的性能");
-   const rev=picToken,scope=pref("Scope").value;talk("user",query);pref("Ask").textContent="分析中…";pref("Query").disabled=true;
-   try{
-     const answer=await api("suggestGoals",{smi:sample.smi,selected:marks.allow,scope,query,history:convo.slice(-8),goals:goals()});
-     if(rev!==picToken||S)return false;convo.push(query,answer.reply);talk("bot",answer.reply);pref("Query").value="";
-     if(scopeInfo){scopeInfo.left=answer.left;pref("Scope").onchange()}
-     if(!answer.goals.length)return false;pref("Goals").replaceChildren();answer.goals.forEach(addGoal);return true;
-   }catch(e){talk("bot",e.message);throw e}finally{pref("Query").disabled=false;pref("Ask").textContent="发送 ↑";syncDraft()}
+   pref("core").checked=false;
+   pref("limit").oninput=syncDraft;$("idLeft").onchange=$("idRight").onchange=()=>{if(!S)syncDraft()};
  }
 
  async function inspect(reset){
@@ -217,7 +193,7 @@ window.MSDesign=(()=>{
    drawSeed();
  }
  function accept(out,src){
-   if(sample?.smi!==out.smi){marks.allow=[];resetTalk();zoomSeed=1}
+   if(sample?.smi!==out.smi){marks.allow=[];zoomSeed=1}
    sample=out;seedSource=src;pref("Smi").value=src.cas||out.smi;
    pref("Provenance").innerHTML=src.cid?`<a target="_blank" rel="noopener noreferrer" href="https://pubchem.ncbi.nlm.nih.gov/compound/${Number(src.cid)}">PubChem · CID ${Number(src.cid)} ↗</a><code>${esc(out.smi)}</code>`:esc(src.source);
    $("idFormula").textContent=out.formula;drawSeed();
@@ -471,12 +447,10 @@ window.MSDesign=(()=>{
      case "atom":{const i=+id;marks.allow=marks.allow.includes(i)?marks.allow.filter(j=>j!==i):[...marks.allow,i];drawSeed();main().querySelector('[data-do="atom:'+id+'"]').focus({preventScroll:true});return}
      case "selectAll":if(sample)marks.allow=sample.atoms.map((_,i)=>i);return drawSeed();
      case "clear":marks.allow=[];return drawSeed();
-     case "idea":pref("Query").value=L(["提高水溶性，分子量不超过 200。","增强 Zn²⁺ 配位能力，兼顾水溶性。","增大 HOMO–LUMO 能隙，尽量降低 HOMO。"][id]);pref("Query").focus();syncDraft();return;
-     case "ask":return ask();
      case "suggest":return suggest();
      case "goal":if(q(".idGoal").length<10)addGoal();syncDraft();return;
      case "remove":b.closest(".idGoal").remove();hint();syncDraft();return;
-     case "create":if(!sample||!marks.allow.length)throw Error("请先导入母体并选择修改位置");if(pref("Query").value.trim()&&!await ask())return;return send("create",{smi:sample.smi,cfg:settings(),name:pref("Name").value.trim()});
+     case "create":if(!sample||!marks.allow.length)throw Error("请先导入母体并选择修改位置");return send("create",{smi:sample.smi,cfg:settings(),name:pref("Name").value.trim()});
      case "new":return location.assign("/design/");
      case "advance":clearAuto();if(S.next==="batch"||S.next==="evolve")return send(S.next,{ids:[...checked]});return;
      case "auto":auto=true;footer();step();return;

@@ -34,12 +34,8 @@
     html:lang(en) .tab-item{padding-inline:10px}html:lang(en) button{overflow-wrap:anywhere}
     @media(max-width:1120px){html:lang(en) .glass-nav,.glass-nav{grid-template-columns:minmax(0,1fr) auto;border-radius:24px;gap:6px}.glass-nav .capsule-tabs{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%}}
     @media(max-width:680px){.signin header:after,.glass-nav #openPairBtn,.glass-nav .cur-project-label,.glass-nav .nav-divider{display:none}.glass-nav .nav-right{gap:3px}html:lang(en) .tab-item{font-size:12px;padding-inline:6px}.glass-nav .brand-name{font-size:14px}.glass-nav .project-pill{padding:3px}.glass-nav .nav-status-btn{padding-inline:6px}.glass-nav{padding-inline:6px}}
-    #lab .aiIssues{margin:10px 0;padding:12px 14px;border:1px solid #d18b3866;border-left:3px solid #ca812a;border-radius:10px;background:#d9902812;line-height:1.55;overflow-wrap:anywhere;font-size:13px}
-    #lab .aiIssues ul{padding-inline-start:20px;margin:6px 0}#lab .aiIssues li+li{margin-top:4px}
-    #lab .aiIssues label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin:9px 0 0;color:inherit}
-    #lab .aiIssues input[type=checkbox]{width:16px;height:16px;flex:none;margin:2px 0 0;accent-color:var(--accent-beam)}
   </style>
-<script defer fetchpriority="high" src="/main.js?v=refactor-11"></script>
+<script defer fetchpriority="high" src="/main.js?v=oss-2"></script>
 <link rel="stylesheet" href="/mol_editor.css?v=oss-1">
 <script defer src="/mol_editor.js?v=oss-1"></script>
 <link rel="stylesheet" href="/figure_studio.css?v=refactor-2">
@@ -303,7 +299,7 @@
   </div>
 </dialog>
 
-<!-- SHEET 3: 高级规则 JSON & 指标库 & AI 助手 -->
+<!-- SHEET 3: 高级规则 JSON & 指标库 -->
 <dialog id="jsonModal" class="apple-sheet">
   <div class="sheet-head"><h2>筛选规则 JSON</h2><button type="button" class="close-btn close">完成</button></div>
   <div class="sheet-body"><label class="quiet-btn file-label">从本机导入 .json 规则文件<input id="rulesFile" type="file" accept=".json"></label><textarea id="rulesJsonText" spellcheck="false" aria-label="筛选规则 JSON"></textarea><p class="error-msg" id="jsonModalError"></p></div>
@@ -314,25 +310,5 @@
   <div class="atlasHead"><div><h2 id="atlasTitle">指标库</h2><small id="atlasSub"></small></div><button type="button" class="quiet-btn" id="atlasClose">关闭</button></div>
   <div id="atlasBody"></div><div id="atlasMsg" role="status" hidden></div>
 </dialog>
-
-<button id="labOpen" aria-controls="lab" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m10 2 2.4 7.6L20 12l-7.6 2.4L10 22l-2.4-7.6L0 12l7.6-2.4zM20 0l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>AI 助手</button>
-<aside id="lab" aria-label="MolScreen 助手" hidden>
-  <header><div><b>MolScreen AI 助手</b><small id="labContext"></small></div><button id="labClose" aria-label="收起助手">×</button></header>
-  <nav aria-label="助手功能"><button data-pane="ask">设计与问答</button><button data-pane="inspect">分析</button><button data-pane="files">数据</button><button data-pane="api">API 设置</button></nav>
-  <div id="labBody">
-    <section id="ask">
-      <div class="labTitle">你希望改善哪项性能？</div><small id="labExampleHint">示例（点击填入）</small>
-      <div id="labExamples" aria-label="电解液应用示例"></div><div id="labTools"></div>
-      <label for="labText">筛选目标与工况</label>
-      <textarea id="labText" maxlength="1600" rows="4" placeholder="其他情况请输入，例如希望在 60 °C 下改善循环寿命。可补充正负极材料、锂盐、溶剂和工作电压。"></textarea>
-      <div class="labRow"><select id="labMode" aria-label="选择模型"><option value="personal">个人 API</option></select><button id="labSend" disabled>仅提问</button></div>
-      <button class="labPrimary" id="aiStart" disabled>AI 设计方案</button>
-      <small id="aiScopeNote">只生成可编辑方案，不启动筛选或计算。</small><small id="labHint"></small>
-      <div id="labAnswer" aria-live="polite"></div>
-    </section>
-    <section id="inspect" hidden></section><section id="files" hidden></section><section id="api" hidden></section>
-  </div>
-  <div id="labMsg" role="status" hidden></div>
-</aside>
 </body>
 </html>

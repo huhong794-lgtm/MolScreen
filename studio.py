@@ -1,9 +1,9 @@
-"""Authenticated, member-scoped data and assistant routes."""
+"""Authenticated, member-scoped DFT archive and settings routes."""
 import json, re, sqlite3, tempfile, zipfile
 from contextlib import closing
 from pathlib import Path
 from django.http import FileResponse, JsonResponse
-import agent, assistant_api, dft_archive, shared_dft
+import agent, dft_archive, shared_dft
 _SAFE, _ENTRY = re.compile(r"[^\w.-]+"), re.compile(r"[0-9]{2}/[A-Za-z.]+")
 _err = lambda msg, code: JsonResponse({"error": msg}, status=code)
 _task_rows = lambda db, mol, clause, params=(): db.execute(f"SELECT id,mol,stage,receipt FROM task WHERE receipt IS NOT NULL{' AND mol=?' if mol else ''} {clause}", ((mol,) if mol else ()) + params).fetchall()
@@ -57,20 +57,14 @@ def files(request, home, download):
 def api(request, op):
     home = request.project_dir.parent
     try:
-        if request.method == "GET": return files(request, home, op == "dft_zip") if op in ("dft_files", "dft_zip") else JsonResponse({"checkpoints": shared_dft.keep(home)} if op == "dft_settings" else assistant_api.status(request.user))
-        if request.method != "POST" or op not in ("dft_settings", "copilot"): return _err("请求方法不正确", 405)
+        if request.method == "GET":
+            if op in ("dft_files", "dft_zip"): return files(request, home, op == "dft_zip")
+            if op == "dft_settings": return JsonResponse({"checkpoints": shared_dft.keep(home)})
+            return _err("接口不存在", 404)
+        if request.method != "POST" or op != "dft_settings": return _err("请求方法不正确", 405)
         if request.content_type != "application/json" or len(request.body) > 16384 or not isinstance(data := json.loads(request.body), dict): raise ValueError()
-        if op == "dft_settings":
-            if set(data) == {"checkpoints"}: return JsonResponse(shared_dft.personal(home, data))
-            raise ValueError("不支持的设置项")
-        if (action := data.get("action")) == "settings": return JsonResponse(assistant_api.save(request.user, data))
-        if action in ("ask", "design"):
-            text = data.get("question")
-            if not isinstance(text, str) or not 1 <= len(text.strip()) <= 2000: raise ValueError("请填写 1 到 2000 字的问题")
-            if re.search(r"sk-[\w-]{12,}|BEGIN [A-Z ]*PRIVATE KEY", text): raise ValueError("问题中疑似包含密钥，请移除后重试")
-            kw = dict(design=(data.get("library"), data.get("extra") is True)) if action == "design" else dict(library=data.get("library", "full:pubchem"), extra=data.get("extra") is True)
-            return JsonResponse(assistant_api.chat(request.user, data.get("scope"), text.strip(), review=data.get("review") is True, **kw))
-        raise ValueError()
+        if set(data) == {"checkpoints"}: return JsonResponse(shared_dft.personal(home, data))
+        raise ValueError("不支持的设置项")
     except PermissionError: return _err("权限不足", 403)
     except (ValueError, TypeError, KeyError, OverflowError) as exc: return _err(str(exc) if type(exc) == ValueError and str(exc) and len(str(exc)) < 80 else "请求内容无效", 400)
     except (sqlite3.Error, OSError, zipfile.BadZipFile): return _err("本地存储暂不可用", 503)

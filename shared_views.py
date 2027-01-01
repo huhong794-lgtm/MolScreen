@@ -84,7 +84,7 @@ def protected_api(request, op):
     if op == "heartbeat": return JsonResponse({"ok": True})
     if op == "catalog": import catalog_api; return catalog_api.api(request)
     if op == "direct_compute": import direct_compute; return direct_compute.api(request)
-    if op in {"dft_settings", "dft_files", "dft_zip", "copilot"}: import studio; return studio.api(request, op)
+    if op in {"dft_settings", "dft_files", "dft_zip"}: import studio; return studio.api(request, op)
     return project_views.api(request, op)
 
 def language_asset(request):
