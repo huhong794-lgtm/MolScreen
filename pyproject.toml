@@ -3,7 +3,7 @@ name = "molscreen"
 version = "1.0.0"
 description = "Open-source local molecular screening, inverse design, direct quantum property computation, and MCP workbench."
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = { text = "AGPL-3.0-only" }
 requires-python = ">=3.10"
 dependencies = [
     "django>=5.0,<6.0",

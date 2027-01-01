@@ -1,6 +1,6 @@
 # MolScreen
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-teal.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-teal.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](pyproject.toml)
 [![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-0d9488.svg)](#mcp-接入让-ai-agent-直接接管)
 
@@ -144,8 +144,12 @@ http://127.0.0.1:8768/mcp
 
 ---
 
-## 开源协议
+## 开源协议与商业授权
 
-本项目源代码基于 [Apache License 2.0](LICENSE) 开源。
+本项目源代码基于 **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** 开源：
 
-仓库内置的轻量参考表、示例库（`examples/`、`libraries/`）与预训练权重（`ani2x0.npz`、`qmnet.npz`）均采用宽松开源许可，完整第三方归属与许可清单见 [NOTICE](NOTICE)。按需在线流式读取的外部公开数据库（PubChem、ZINC-20、SolQuest、QM9、tmQM、COCONUT、MOSES、PCQM4Mv2、ANI-2x 及 THEMol［`CC BY-NC 4.0` 仅限非商业］）均受其各自上游许可协议约束。
+- **学术与个人完全免费**：高校课题组、科研机构、个人学习与开源项目均可自由运行、修改与使用。
+- **防闭源套壳（强传染 + 网络服务条款）**：任何组织或个人若基于 MolScreen 进行修改、二次分发，或将其部署为对外提供访问的在线 Web / SaaS 服务，均须遵守 AGPL-3.0，将对应的完整前后端修改源码以相同协议开源。
+- **商业双授权**：如企业或商业机构希望将 MolScreen 集成至闭源商业软件、私有化套壳产品或商业 SaaS 平台而不受 AGPL-3.0 开源义务约束，请通过 GitHub Issue 或联系作者单独获取商业授权。
+
+仓库内置的轻量参考表、示例库（`examples/`、`libraries/`）与预训练权重（`ani2x0.npz`、`qmnet.npz`）均保留其各自上游宽松开源许可，完整第三方归属与许可清单见 [NOTICE](NOTICE)。按需在线流式读取的外部公开数据库（PubChem、ZINC-20、SolQuest、QM9、tmQM、COCONUT、MOSES、PCQM4Mv2、ANI-2x 及 THEMol［`CC BY-NC 4.0` 仅限非商业］）均受其各自上游许可协议约束。

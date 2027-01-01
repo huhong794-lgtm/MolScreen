@@ -1,6 +1,6 @@
 # MolScreen
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-teal.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-teal.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](pyproject.toml)
 [![MCP](https://img.shields.io/badge/MCP-Streamable_HTTP-0d9488.svg)](#mcp-integration-for-ai-agents)
 
@@ -145,8 +145,12 @@ MolScreen runs out of the box with pure Python + RDKit. To unlock semi-empirical
 
 ---
 
-## License
+## License & Commercial Licensing
 
-Licensed under the [Apache License 2.0](LICENSE).
+MolScreen source code is licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)**.
 
-Bundled compact reference tables, example datasets (`examples/`, `libraries/`), and pretrained numerical weights (`ani2x0.npz`, `qmnet.npz`) are all under permissive open licenses — see [NOTICE](NOTICE) for full third-party attributions and licenses. Optional external databases streamed on demand (PubChem, ZINC-20, SolQuest, QM9, tmQM, COCONUT, MOSES, PCQM4Mv2, ANI-2x, and THEMol [`CC BY-NC 4.0` non-commercial]) remain subject to their respective upstream licenses.
+- **Free for academic, personal, and open-source use**: Anyone may run, study, and modify MolScreen locally or in open-source projects under AGPL-3.0.
+- **Copyleft & Network Interaction**: If you distribute modified versions or deploy MolScreen (or a modified/rebranded derivative) as a hosted web/SaaS service to third parties, you must make the complete corresponding source code available under AGPL-3.0.
+- **Commercial License (Dual Licensing)**: If your organization wishes to embed, white-label, or deploy MolScreen in a closed-source commercial product or SaaS platform without AGPL-3.0 source-disclosure obligations, please open an issue or contact the maintainer for a separate commercial license.
+
+Bundled compact reference tables, example datasets (`examples/`, `libraries/`), and pretrained numerical weights (`ani2x0.npz`, `qmnet.npz`) remain under their respective permissive open licenses — see [NOTICE](NOTICE) for full third-party attributions and licenses. Optional external databases streamed on demand (PubChem, ZINC-20, SolQuest, QM9, tmQM, COCONUT, MOSES, PCQM4Mv2, ANI-2x, and THEMol [`CC BY-NC 4.0` non-commercial]) remain subject to their respective upstream licenses.

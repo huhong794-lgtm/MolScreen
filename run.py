@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MolScreen Local Server — single-user standalone launcher (Apache-2.0)."""
+"""MolScreen Local Server — single-user standalone launcher (AGPL-3.0)."""
 import argparse, os, secrets, sys, threading, webbrowser
 from contextlib import closing
 from pathlib import Path

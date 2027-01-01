@@ -1,13 +1,15 @@
 MolScreen
 Copyright 2026 MolScreen Contributors
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+This product is licensed under the GNU Affero General Public License v3.0
+(AGPL-3.0, see LICENSE). Commercial licenses without AGPL-3.0 copyleft
+obligations are available separately from the copyright holder.
 
 ===============================================================================
 THIRD-PARTY DATA, PRETRAINED WEIGHTS & ATTRIBUTION NOTICES
 ===============================================================================
 
-The MolScreen source code is licensed under Apache-2.0. This repository also
+The MolScreen source code is licensed under GNU AGPL-3.0. This repository also
 bundles compact open reference tables, example datasets, and pretrained
 numerical weights for out-of-the-box offline use. Each bundled asset remains
 subject to its respective upstream permissive open license:
